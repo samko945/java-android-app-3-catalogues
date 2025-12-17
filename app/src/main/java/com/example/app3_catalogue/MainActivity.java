@@ -14,6 +14,9 @@ import java.util.Map;
 
 public class MainActivity extends AppCompatActivity {
 
+    private Map<String, ArrayList<CatalogueItem>> catalogues = new LinkedHashMap<>();
+    private ArrayList<CatalogueItem> activeItems;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -24,5 +27,38 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+
     }
+
+    private void buildCatalogues() {
+        ArrayList<CatalogueItem> recipes = new ArrayList<>();
+
+        recipes.add(new CatalogueItem("Spaghetti Bolognese","Boil the spaghetti in salted water until al dente, then heat olive oil in a pan and cook the onion until soft. Add the garlic, followed by the minced beef, and cook until browned. Stir in the tomatoes, tomato purée, salt, pepper, and herbs, then simmer for 15–20 minutes. Drain the pasta and serve with the sauce.", R.drawable.recipe_spaghetti_bolognese));
+
+        recipes.add(new CatalogueItem("Chicken Curry", "Heat oil in a pan and fry the onion until golden, then add the garlic and ginger and cook briefly. Stir in the curry powder, add the chicken, and cook until sealed. Add the tomatoes, salt, and water or stock, then simmer for 20–25 minutes until the chicken is fully cooked. Garnish with coriander and serve.", R.drawable.recipe_chicken_curry));
+
+        recipes.add(new CatalogueItem("Vegetable Stir Fry", "Heat oil in a hot wok or pan, add the onion, garlic, and ginger, and stir quickly. Add the vegetables and cook for a few minutes until just tender. Stir in soy sauce, salt, and pepper, finish with sesame oil and spring onions, and serve immediately.", R.drawable.recipe_veg_stir_fry));
+
+        recipes.add(new CatalogueItem("Omelette", "Beat the eggs with salt, pepper, and a little milk, then heat butter or oil in a frying pan. Cook the onion and mushrooms briefly, pour in the eggs, and cook gently. Add cheese and tomatoes, fold the omelette once set, and serve hot.", R.drawable.recipe_omellete));
+
+        recipes.add(new CatalogueItem("Tomato Soup", "Heat olive oil in a pot and cook the onion until soft, then add the garlic. Stir in the tomatoes, stock, salt, pepper, and a little sugar, and simmer for 15–20 minutes. Blend until smooth, stir in cream if using, add basil, and serve warm.", R.drawable.recipe_tomato_soup));
+
+        ArrayList<CatalogueItem> animals = new ArrayList<>();
+
+        animals.add(new CatalogueItem("Bird", "Birds are warm-blooded animals with feathers, wings, and beaks that live in almost every part of the world. Fun facts: many birds have hollow bones to help them fly, some can sleep while flying, and birds are the only animals with feathers.", R.drawable.animal_bird));
+
+        animals.add(new CatalogueItem("Cat", "Cats are small carnivorous mammals often kept as pets and are known for their agility and sharp senses. Fun facts: cats sleep for up to 16 hours a day, can turn their ears 180 degrees, and use their whiskers to judge spaces.", R.drawable.animal_cat));
+
+        animals.add(new CatalogueItem("Dolphin", "Dolphins are intelligent marine mammals that live in oceans and breathe air through a blowhole. Fun facts: dolphins use echolocation to find food, live in social groups called pods, and have unique whistles that act like names.", R.drawable.animal_dolphin));
+
+        animals.add(new CatalogueItem("Gecko", "Geckos are small reptiles commonly found in warm climates and are famous for climbing walls and ceilings. Fun facts: geckos can regrow their tails, stick to surfaces without glue, and some species can make chirping sounds.", R.drawable.animal_gecko));
+
+        animals.add(new CatalogueItem("Mouse", "Mice are small rodents with round ears and long tails that can adapt to many environments. Fun facts: mice can squeeze through tiny gaps, have excellent memories, and communicate using sounds humans cannot hear.", R.drawable.animal_mouse));
+
+        catalogues.put("Recipes", recipes);
+        catalogues.put("Animals", animals);
+    }
+
+
 }
