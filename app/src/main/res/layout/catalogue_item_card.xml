@@ -3,29 +3,39 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp"
+    android:background="#ddd"
 >
 
-    <TextView
-        android:id="@+id/textViewTitle"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Title"
-        android:textSize="20sp"
-        android:textStyle="bold" />
+
 
     <ImageView
         android:id="@+id/imgMain"
         android:layout_width="match_parent"
         android:layout_height="200dp"
         android:scaleType="centerCrop"
-        android:contentDescription="image" />
+        android:contentDescription="image"
+        android:src="@drawable/recipe_spaghetti_bolognese"
+    />
+
+    <TextView
+        android:id="@+id/textViewTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Spaghetti Bolognese"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textAlignment="center"
+        android:paddingTop="12dp"
+    />
 
     <TextView
         android:id="@+id/textViewDescription"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Description"
-        android:paddingTop="8dp" />
+        android:text="Boil the spaghetti in salted water until al dente, then heat olive oil in a pan and cook the onion until soft. Add the garlic, followed by the minced beef, and cook until browned. Stir in the tomatoes, tomato purée, salt, pepper, and herbs, then simmer for 15–20 minutes. Drain the pasta and serve with the sauce."
+        android:paddingVertical="20dp"
+        android:paddingHorizontal="40dp"
+        android:textSize="16sp"
+    />
 
 </LinearLayout>

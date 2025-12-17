@@ -5,9 +5,83 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity"
     android:orientation="vertical"
->
+    tools:context=".MainActivity"
+    tools:paddingTop="28dp"
+    tools:paddingBottom="24dp">
 
+
+
+
+    <!-- Material Spinner       -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Recipe Catalogue"
+        app:hintEnabled="false"
+        app:boxBackgroundMode="filled"
+        app:endIconMode="dropdown_menu"
+        android:layout_marginTop="5dp"
+        app:boxStrokeWidth="0dp"
+        app:boxStrokeWidthFocused="0dp"
+        android:paddingHorizontal="40dp"
+
+        >
+
+        <com.google.android.material.textfield.MaterialAutoCompleteTextView
+            android:id="@+id/unitDropdownFrom"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:inputType="none"
+            android:hint="Recipe Catalogue"
+            android:paddingStart="15dp"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColorHint="@color/black"
+            android:textAlignment="center"
+            />
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="0dp">
+
+        <!-- Card content -->
+        <include
+            android:id="@+id/catalogueCard"
+            layout="@layout/catalogue_item_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="20dp" />
+
+        <!-- Left icon button -->
+        <ImageButton
+            android:id="@+id/btnPrev"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="start|center_vertical"
+            android:background="@android:color/white"
+            android:src="@drawable/left2"
+            android:contentDescription="Previous"
+            android:scaleType="centerInside"
+            android:elevation="2dp" />
+
+        <!-- Right icon button -->
+        <ImageButton
+            android:id="@+id/btnNext"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="end|center_vertical"
+            android:background="@android:color/white"
+            android:src="@drawable/right2"
+            android:contentDescription="Next"
+            android:scaleType="centerInside"
+            android:alpha="1"
+            android:elevation="2dp" />
+
+    </FrameLayout>
 
 </LinearLayout>
