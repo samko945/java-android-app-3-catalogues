@@ -49,12 +49,11 @@
         android:layout_height="wrap_content"
         android:layout_margin="0dp">
 
-        <!-- Card content -->
-        <include
-            android:id="@+id/catalogueCard"
-            layout="@layout/catalogue_item_card"
+        <!-- ViewPager2 for swipeable catalogue cards -->
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/viewPager"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="520dp"
             android:layout_margin="20dp" />
 
         <!-- Left icon button -->

@@ -63,6 +63,9 @@ dependencies {
     implementation(
         libs.constraintlayout
     )
+    implementation(
+        "androidx.viewpager2:viewpager2:1.1.0"
+    )
     testImplementation(
         libs.junit
     )

@@ -1,12 +1,14 @@
 package com.example.app3_catalogue;
 
 import android.os.Bundle;
+import android.widget.ImageButton;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.viewpager2.widget.ViewPager2;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -16,6 +18,10 @@ public class MainActivity extends AppCompatActivity {
 
     private Map<String, ArrayList<CatalogueItem>> catalogues = new LinkedHashMap<>();
     private ArrayList<CatalogueItem> activeItems;
+
+    private ViewPager2 viewPager;
+    private CataloguePagerAdapter pagerAdapter;
+    private ImageButton btnPrev, btnNext;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,7 +34,50 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
+        // Build catalogue data
+        buildCatalogues();
 
+        // Find views
+        viewPager = findViewById(R.id.viewPager);
+        btnPrev = findViewById(R.id.btnPrev);
+        btnNext = findViewById(R.id.btnNext);
+
+        // Set default catalogue
+        activeItems = catalogues.get("Recipes");
+        if (activeItems == null) activeItems = new ArrayList<>();
+
+        // Set up adapter
+        pagerAdapter = new CataloguePagerAdapter(activeItems);
+        viewPager.setAdapter(pagerAdapter);
+
+        // Button navigation
+        btnPrev.setOnClickListener(v -> {
+            int current = viewPager.getCurrentItem();
+            if (current > 0) viewPager.setCurrentItem(current - 1, true);
+        });
+
+        btnNext.setOnClickListener(v -> {
+            int current = viewPager.getCurrentItem();
+            int last = pagerAdapter.getItemCount() - 1;
+            if (current < last) viewPager.setCurrentItem(current + 1, true);
+        });
+
+        // Update button states on page change
+        updateNavButtons(0);
+        viewPager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
+            @Override
+            public void onPageSelected(int position) {
+                updateNavButtons(position);
+            }
+        });
+    }
+
+    private void updateNavButtons(int position) {
+        int last = pagerAdapter.getItemCount() - 1;
+        btnPrev.setEnabled(position > 0);
+        btnNext.setEnabled(position < last);
+        btnPrev.setAlpha(btnPrev.isEnabled() ? 1f : 0.4f);
+        btnNext.setAlpha(btnNext.isEnabled() ? 1f : 0.4f);
     }
 
     private void buildCatalogues() {
