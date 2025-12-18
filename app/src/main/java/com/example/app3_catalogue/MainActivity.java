@@ -9,6 +9,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager2.widget.ViewPager2;
 
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
@@ -26,6 +28,9 @@ public class MainActivity extends AppCompatActivity {
     private CataloguePagerAdapter pagerAdapter;
     private ImageButton btnPrev, btnNext;
     private MaterialAutoCompleteTextView dropdown;
+
+    private RecyclerView thumbnailRecyclerView;
+    private ThumbnailAdapter thumbnailAdapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,6 +51,7 @@ public class MainActivity extends AppCompatActivity {
         btnPrev = findViewById(R.id.btnPrev);
         btnNext = findViewById(R.id.btnNext);
         dropdown = findViewById(R.id.catalogueDropdown);
+        thumbnailRecyclerView = findViewById(R.id.thumbnailRecyclerView);
 
         // Set up dropdown for user to pick a catalogue
         String[] catalogueNames = catalogues.keySet().toArray(new String[0]);
@@ -60,6 +66,9 @@ public class MainActivity extends AppCompatActivity {
         // Set up ViewPager adapter
         pagerAdapter = new CataloguePagerAdapter(activeItems);
         viewPager.setAdapter(pagerAdapter);
+
+        // Set up thumbnail scroller
+        setupThumbnailScroller();
 
         // Dropdown selection listener
         dropdown.setOnItemClickListener((parent, view, position, id) -> {
@@ -89,6 +98,16 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
+    private void setupThumbnailScroller() {
+        LinearLayoutManager layoutManager = new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false);
+        thumbnailRecyclerView.setLayoutManager(layoutManager);
+
+        thumbnailAdapter = new ThumbnailAdapter(activeItems, position -> {
+            viewPager.setCurrentItem(position, true);
+        });
+        thumbnailRecyclerView.setAdapter(thumbnailAdapter);
+    }
+
     private void switchCatalogue(String catalogueName) {
         activeItems = catalogues.get(catalogueName);
         if (activeItems == null) activeItems = new ArrayList<>();
@@ -97,6 +116,12 @@ public class MainActivity extends AppCompatActivity {
         viewPager.setAdapter(pagerAdapter);
         viewPager.setCurrentItem(0, false);
         updateNavButtons(0);
+
+        // Update thumbnails
+        thumbnailAdapter = new ThumbnailAdapter(activeItems, position -> {
+            viewPager.setCurrentItem(position, true);
+        });
+        thumbnailRecyclerView.setAdapter(thumbnailAdapter);
     }
 
     private void updateNavButtons(int position) {

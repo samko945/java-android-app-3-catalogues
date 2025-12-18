@@ -19,13 +19,13 @@
         android:layout_height="wrap_content"
         android:hint="Recipe Catalogue"
         app:hintEnabled="false"
-        app:boxBackgroundMode="filled"
         app:endIconMode="dropdown_menu"
         android:layout_marginTop="20dp"
         app:boxStrokeWidth="0dp"
         app:boxStrokeWidthFocused="0dp"
         android:layout_gravity="center"
         android:layout_marginLeft="15dp"
+        app:endIconScaleType="fitStart"
         >
 
         <com.google.android.material.textfield.MaterialAutoCompleteTextView
@@ -83,5 +83,15 @@
             android:elevation="2dp" />
 
     </FrameLayout>
+
+    <!-- Horizontal scroller -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/thumbnailRecyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        android:layout_marginTop="10dp"
+        android:paddingHorizontal="10dp"
+        android:orientation="horizontal"
+        android:clipToPadding="false" />
 
 </LinearLayout>
