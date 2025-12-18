@@ -21,20 +21,20 @@
         app:hintEnabled="false"
         app:boxBackgroundMode="filled"
         app:endIconMode="dropdown_menu"
-        android:layout_marginTop="5dp"
+        android:layout_marginTop="20dp"
         app:boxStrokeWidth="0dp"
         app:boxStrokeWidthFocused="0dp"
-        android:paddingHorizontal="40dp"
-
+        android:layout_gravity="center"
+        android:layout_marginLeft="15dp"
         >
 
         <com.google.android.material.textfield.MaterialAutoCompleteTextView
-            android:id="@+id/unitDropdownFrom"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
+            android:id="@+id/catalogueDropdown"
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
             android:inputType="none"
             android:hint="Recipe Catalogue"
-            android:paddingStart="15dp"
+            android:paddingStart="0dp"
             android:textSize="20sp"
             android:textStyle="bold"
             android:textColorHint="@color/black"
@@ -47,7 +47,8 @@
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="0dp">
+        android:layout_margin="0dp"
+        >
 
         <!-- ViewPager2 for swipeable catalogue cards -->
         <androidx.viewpager2.widget.ViewPager2

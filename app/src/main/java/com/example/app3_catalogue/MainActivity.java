@@ -1,6 +1,7 @@
 package com.example.app3_catalogue;
 
 import android.os.Bundle;
+import android.widget.ArrayAdapter;
 import android.widget.ImageButton;
 
 import androidx.activity.EdgeToEdge;
@@ -9,6 +10,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.viewpager2.widget.ViewPager2;
+
+import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -22,6 +25,7 @@ public class MainActivity extends AppCompatActivity {
     private ViewPager2 viewPager;
     private CataloguePagerAdapter pagerAdapter;
     private ImageButton btnPrev, btnNext;
+    private MaterialAutoCompleteTextView dropdown;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -41,14 +45,27 @@ public class MainActivity extends AppCompatActivity {
         viewPager = findViewById(R.id.viewPager);
         btnPrev = findViewById(R.id.btnPrev);
         btnNext = findViewById(R.id.btnNext);
+        dropdown = findViewById(R.id.catalogueDropdown);
+
+        // Set up dropdown for user to pick a catalogue
+        String[] catalogueNames = catalogues.keySet().toArray(new String[0]);
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, catalogueNames);
+        dropdown.setAdapter(adapter);
+        dropdown.setText("Recipe Catalogue", false);
 
         // Set default catalogue
-        activeItems = catalogues.get("Recipes");
+        activeItems = catalogues.get("Recipe Catalogue");
         if (activeItems == null) activeItems = new ArrayList<>();
 
-        // Set up adapter
+        // Set up ViewPager adapter
         pagerAdapter = new CataloguePagerAdapter(activeItems);
         viewPager.setAdapter(pagerAdapter);
+
+        // Dropdown selection listener
+        dropdown.setOnItemClickListener((parent, view, position, id) -> {
+            String selectedCatalogue = catalogueNames[position];
+            switchCatalogue(selectedCatalogue);
+        });
 
         // Button navigation
         btnPrev.setOnClickListener(v -> {
@@ -72,12 +89,23 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
+    private void switchCatalogue(String catalogueName) {
+        activeItems = catalogues.get(catalogueName);
+        if (activeItems == null) activeItems = new ArrayList<>();
+
+        pagerAdapter = new CataloguePagerAdapter(activeItems);
+        viewPager.setAdapter(pagerAdapter);
+        viewPager.setCurrentItem(0, false);
+        updateNavButtons(0);
+    }
+
     private void updateNavButtons(int position) {
         int last = pagerAdapter.getItemCount() - 1;
         btnPrev.setEnabled(position > 0);
         btnNext.setEnabled(position < last);
-        btnPrev.setAlpha(btnPrev.isEnabled() ? 1f : 0.4f);
-        btnNext.setAlpha(btnNext.isEnabled() ? 1f : 0.4f);
+
+        btnPrev.setAlpha(btnPrev.isEnabled() ? 1f : 0f);
+        btnNext.setAlpha(btnNext.isEnabled() ? 1f : 0f);
     }
 
     private void buildCatalogues() {
@@ -105,8 +133,8 @@ public class MainActivity extends AppCompatActivity {
 
         animals.add(new CatalogueItem("Mouse", "Mice are small rodents with round ears and long tails that can adapt to many environments. Fun facts: mice can squeeze through tiny gaps, have excellent memories, and communicate using sounds humans cannot hear.", R.drawable.animal_mouse));
 
-        catalogues.put("Recipes", recipes);
-        catalogues.put("Animals", animals);
+        catalogues.put("Recipe Catalogue", recipes);
+        catalogues.put("Animal Catalogue", animals);
     }
 
 
